@@ -16,9 +16,15 @@
  * 
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
+  * File: src/Commands.cpp
+ * Contact: repository issue tracker
+ * Contributors: Michael Garcia, Geoff Mcintyre and Codex
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ * Related decision: DEV-2026-12-22-003
  */
 
 #include "Commands.h"
+#include "Tasks.h"
 #include "GlobalContext.h"
 #include "Config.h"
 #include "Sensors.h"
@@ -127,10 +133,18 @@ void cmdConfig(const char *args) {
   configureMacAddress();
 }
 
+/** Purpose: Read current legacy sensors on demand.
+ * Design: Serialize I2C and snapshot writes with sensor task; release before print.
+ * Workflow: Command task.
+ * Data Handoff: Prints data or explicit busy warning.
+ */
 void cmdSensors(const char *args) {
   Serial.println("\nReading sensors now...");
-  readEnvironmentalSensors();
-  printCurrentSensorValues();
+  if (xSemaphoreTake(sensorDataMutex, pdMS_TO_TICKS(100))) {
+    readEnvironmentalSensors();
+    xSemaphoreGive(sensorDataMutex);
+    printCurrentSensorValues();
+  } else logWarn("Sensor data busy");
 }
 
 void cmdSend(const char *args) {
@@ -168,9 +182,15 @@ void cmdStatus(const char *args) {
   Serial.println("====================\n");
 }
 
+/** Purpose: Request radio initialization.
+ * Design: Only communications task owns radio after startup.
+ * Workflow: Command task posts request.
+ * Data Handoff: Queue event or explicit queue-full warning.
+ */
 void cmdLora(const char *args) {
   logInfo("Manual LoRa initialization retry requested");
-  initializeLoRa();
+  if (!sendEvent(EVENT_LORA_REINIT_REQUEST))
+    logWarn("Radio retry request queue full");
 }
 
 void cmdReset(const char *args) {

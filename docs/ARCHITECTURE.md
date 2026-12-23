@@ -1,3 +1,5 @@
+> Legacy environmental application reference. The C1001 branch uses the separate shared core and adapters described in [C1001_PLAN.md](C1001_PLAN.md).
+
 # System Architecture
 
 ## Overview

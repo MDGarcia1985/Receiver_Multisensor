@@ -16,6 +16,11 @@
  * 
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
+  * File: include/EventQueue.h
+ * Contact: repository issue tracker
+ * Contributors: Michael Garcia, Geoff Mcintyre and Codex
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ * Related decision: DEV-2026-12-22-003
  */
 
 #pragma once
@@ -33,7 +38,8 @@ typedef enum {
     EVENT_SENSOR_DATA_READY,    // Environmental sensors have new data
     EVENT_DISTANCE_UPDATED,     // Distance sensor updated via ESP-NOW
     EVENT_LORA_SEND_REQUEST,    // Manual LoRa transmission requested
-    EVENT_LORA_SEND_COMPLETE,   // LoRa transmission completed
+    EVENT_LORA_SEND_COMPLETE,
+    EVENT_LORA_REINIT_REQUEST, // Radio owner performs retry   // LoRa transmission completed
     EVENT_CONFIG_CHANGED,       // System configuration modified
     EVENT_SYSTEM_ERROR          // System error occurred
 } EventType;

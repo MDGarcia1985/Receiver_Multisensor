@@ -1,0 +1,10 @@
+{
+  "repository": "https://github.com/MDGarcia1985/ysl_component_library",
+  "commit": "01eb0078939d499f6d45e8ffb530fbef1cd0f161",
+  "schema_version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "files": {
+    "heltec-wifi-lora-32-v3.json": "4a63134092d18cad66daa2868e18919282f40822afcf9c68f07de11929aa0e96",
+    "dfrobot-c1001.json": "4a97ff2df3e65246c35508ea138e32e2b90bd4728e5f17fd788187bb036ac273"
+  }
+}

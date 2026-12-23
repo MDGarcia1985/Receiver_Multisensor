@@ -16,10 +16,16 @@
  * 
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
+  * File: include/GlobalContext.h
+ * Contact: repository issue tracker
+ * Contributors: Michael Garcia, Geoff Mcintyre and Codex
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ * Related decision: DEV-2026-12-22-003
  */
 
 #pragma once
 #include <Arduino.h>
+#include <atomic>
 
 struct SensorData {
   int temperature;
@@ -36,10 +42,10 @@ struct GlobalContext {
   SensorData sensors;
   
   // LoRa state
-  bool loraActive;
+  std::atomic<bool> loraActive{false};
   
   // ESP-NOW state
-  bool nowSerialActive;
+  std::atomic<bool> nowSerialActive{false};
   uint8_t peerMacAddress[6];
   bool macAddressSet;
   char receivedMessageBuffer[256];

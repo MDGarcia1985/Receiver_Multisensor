@@ -16,6 +16,11 @@
  * 
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
+  * File: src/Tasks.cpp
+ * Contact: repository issue tracker
+ * Contributors: Michael Garcia, Geoff Mcintyre and Codex
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ * Related decision: DEV-2026-12-22-003
  */
 
 #include "Tasks.h"
@@ -29,6 +34,11 @@
 
 SemaphoreHandle_t sensorDataMutex = NULL;
 
+/** Purpose: Create task and mutex resources.
+ * Design: Nonrecursive mutex protects sensor snapshots.
+ * Workflow: Called after initial setup.
+ * Data Handoff: Starts three workers or logs allocation failure.
+ */
 void createTasks() {
   // Create mutex for sensor data protection
   sensorDataMutex = xSemaphoreCreateMutex();
@@ -56,6 +66,11 @@ void createTasks() {
   }
 }
 
+/** Purpose: Sample legacy environmental sensors.
+ * Design: Serialize sensor writes and keep absolute sampling cadence.
+ * Workflow: Runs on FreeRTOS.
+ * Data Handoff: Publishes data-ready events after unlocking.
+ */
 void sensorTask(void* parameter) {
   TickType_t lastWakeTime = xTaskGetTickCount();
   const TickType_t frequency = pdMS_TO_TICKS(ENVIRONMENTAL_SENSOR_INTERVAL);
@@ -75,6 +90,11 @@ void sensorTask(void* parameter) {
   }
 }
 
+/** Purpose: Own legacy radio operations.
+ * Design: Snapshot accessor acquires mutex once; never hold it during send.
+ * Workflow: Consumes requests and periodic deadlines.
+ * Data Handoff: Reports completed manual sends only when successful.
+ */
 void commsTask(void* parameter) {
   TickType_t lastLoRaTransmit = 0;
   const TickType_t loraInterval = pdMS_TO_TICKS(LORA_TRANSMIT_INTERVAL);
@@ -98,11 +118,11 @@ void commsTask(void* parameter) {
           break;
         case EVENT_LORA_SEND_REQUEST:
           // Manual LoRa transmission requested via serial command
-          if (xSemaphoreTake(sensorDataMutex, pdMS_TO_TICKS(10))) {
-            pushAllData("Greenhouse");
-            sendEvent(EVENT_LORA_SEND_COMPLETE);
-            xSemaphoreGive(sensorDataMutex);
-          }
+          // pushAllData owns the snapshot acquisition; never take its mutex here.
+          if (pushAllData("Greenhouse")) sendEvent(EVENT_LORA_SEND_COMPLETE);
+          break;
+        case EVENT_LORA_REINIT_REQUEST:
+          initializeLoRa();
           break;
         default:
           break;
@@ -112,11 +132,9 @@ void commsTask(void* parameter) {
     // Perform periodic LoRa data transmission
     TickType_t currentTick = xTaskGetTickCount();
     if (getGlobalContext().loraActive && (currentTick - lastLoRaTransmit) >= loraInterval) {
-      if (xSemaphoreTake(sensorDataMutex, pdMS_TO_TICKS(10))) {
-        pushAllData("Greenhouse");
-        lastLoRaTransmit = currentTick;
-        xSemaphoreGive(sensorDataMutex);
-      }
+      // Advance attempt schedule even on failure; no radio I/O under data lock.
+      pushAllData("Greenhouse");
+      lastLoRaTransmit = currentTick;
     }
     
     // Short delay to prevent task starvation
@@ -124,6 +142,11 @@ void commsTask(void* parameter) {
   }
 }
 
+/** Purpose: Service serial input.
+ * Design: Short delay avoids starvation.
+ * Workflow: Runs on FreeRTOS.
+ * Data Handoff: Dispatches user commands.
+ */
 void commandTask(void* parameter) {
   while (true) {
     handleSerialCommands();

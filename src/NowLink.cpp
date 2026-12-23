@@ -16,6 +16,11 @@
  * 
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
+  * File: src/NowLink.cpp
+ * Contact: repository issue tracker
+ * Contributors: Michael Garcia, Geoff Mcintyre and Codex
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ * Related decision: DEV-2026-12-22-003
  */
 
 #include "NowLink.h"
@@ -29,6 +34,11 @@
 #include "freertos/semphr.h"
 #include <cstring>
 
+/** Purpose: Configure ESP-NOW peer.
+ * Design: Zero-initialize peer record and select active Wi-Fi interface.
+ * Workflow: Called from startup or legacy configuration.
+ * Data Handoff: Peer registration result and stored state.
+ */
 bool initializeNowSerial(uint8_t* mac) {
   GlobalContext& ctx = getGlobalContext();
   
@@ -43,7 +53,8 @@ bool initializeNowSerial(uint8_t* mac) {
     return false;
   }
 
-  esp_now_peer_info_t peerInfo;
+  esp_now_peer_info_t peerInfo{};
+  peerInfo.ifidx = ESPNOW_WIFI_IF;
   memcpy(peerInfo.peer_addr, mac, 6);
   peerInfo.channel = ESPNOW_WIFI_CHANNEL;
   peerInfo.encrypt = false;
@@ -59,6 +70,11 @@ bool initializeNowSerial(uint8_t* mac) {
   return true;
 }
 
+/** Purpose: Start legacy station mode and load peer.
+ * Design: ESP-NOW association is independent of router connectivity.
+ * Workflow: Startup before task creation.
+ * Data Handoff: Initializes peer when saved configuration exists.
+ */
 void initializeNowFromEEPROM() {
   Serial.print("\nWiFi Mode: ");
   Serial.println("Station");
@@ -68,9 +84,8 @@ void initializeNowFromEEPROM() {
   Serial.println(ESPNOW_WIFI_CHANNEL);
   esp_wifi_set_channel(ESPNOW_WIFI_CHANNEL, WIFI_SECOND_CHAN_NONE);
 
-  while (WiFi.status() != WL_CONNECTED && WiFi.getMode() == WIFI_STA) {
-    delay(100);
-  }
+  // ESP-NOW does not require association with a Wi-Fi access point.
+  // Waiting for WL_CONNECTED here blocked startup on isolated networks.
 
   Serial.println("\n=== MAC ADDRESS INFO ===");
   Serial.print("Station MAC: ");

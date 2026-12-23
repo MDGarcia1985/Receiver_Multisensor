@@ -16,6 +16,11 @@
  * 
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
+  * File: src/LoRaLink.cpp
+ * Contact: repository issue tracker
+ * Contributors: Michael Garcia, Geoff Mcintyre and Codex
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ * Related decision: DEV-2026-12-22-003
  */
 
 #include "LoRaLink.h"
@@ -24,7 +29,14 @@
 #include "Logger.h"
 #include <cmath>
 
+/** Purpose: Configure the legacy SX127x radio.
+ * Design: Explicit SPI pin initialization; only communication owner retries.
+ * Workflow: Setup before workers or comms task afterward.
+ * Data Handoff: Returns readiness and creates remote hub registration.
+ */
 bool initializeLoRa() {
+  getGlobalContext().loraActive = false;
+  SPI.begin(PIN_LORA_SCK, PIN_LORA_MISO, PIN_LORA_MOSI, PIN_LORA_CS);
   Serial.println("\n========== Initializing LoRa ==========");
   Serial.println("Pin Configuration:");
   Serial.print("  SCK:  GPIO "); Serial.println(PIN_LORA_SCK);
@@ -54,6 +66,11 @@ bool initializeLoRa() {
   return true;
 }
 
+/** Purpose: Announce legacy hub field names.
+ * Design: Preserve legacy wire format.
+ * Workflow: Radio owner after successful initialization.
+ * Data Handoff: Sends registration packet, logs failures.
+ */
 void createHub(const char* hubName, const char* sensorNames, const char* types) {
   if (!getGlobalContext().loraActive) {
     Serial.println("ERROR: Cannot create hub - LoRa not active!");
@@ -92,15 +109,20 @@ void createHub(const char* hubName, const char* sensorNames, const char* types) 
   Serial.println(types);
 }
 
-void pushAllData(const char* hubName) {
+/** Purpose: Transmit legacy sensor snapshot.
+ * Design: Accessor owns the mutex, release before radio I/O.
+ * Workflow: Call from comms task without holding sensorDataMutex.
+ * Data Handoff: Returns true only when radio reports packet completion.
+ */
+bool pushAllData(const char* hubName) {
   if (!getGlobalContext().loraActive) {
     Serial.println("ERROR: Cannot send data - LoRa not active!");
-    return;
+    return false;
   }
   
   if (!hubName) {
     Serial.println("ERROR: Invalid hub name");
-    return;
+    return false;
   }
   
   int temp;
@@ -109,7 +131,7 @@ void pushAllData(const char* hubName) {
   
   if (!getAllSensorData(&temp, &humidity, &lux, &distance)) {
     Serial.println("ERROR: Failed to read sensor data");
-    return;
+    return false;
   }
   
   // Log structured sensor telemetry data
@@ -117,7 +139,7 @@ void pushAllData(const char* hubName) {
   
   if (!LoRa.beginPacket()) {
     Serial.println("ERROR: Failed to begin LoRa packet");
-    return;
+    return false;
   }
   
   LoRa.print("    ");
@@ -136,11 +158,12 @@ void pushAllData(const char* hubName) {
   
   if (!LoRa.endPacket()) {
     logError("LoRa packet transmission failed");
-    return;
+    return false;
   }
   
   logNetworkEvent("LoRa", "DATA_TX", "Sensor data transmitted successfully");
   
-  getGlobalContext().sensors.lastLoRaTransmit = millis();
+  updateSensorTimestamp(&getGlobalContext().sensors.lastLoRaTransmit);
+  return true;
 }
 

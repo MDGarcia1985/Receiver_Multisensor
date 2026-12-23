@@ -1,0 +1,450 @@
+{
+  "schema_version": "1.0.0",
+  "id": "dfrobot/c1001",
+  "name": "DFRobot C1001 60 GHz human detection radar",
+  "category": "sensors",
+  "kind": "module",
+  "manufacturer": {
+    "status": "known",
+    "name": "DFRobot"
+  },
+  "aliases": [
+    "dfrobot_c1001",
+    "SEN0623",
+    "C1001"
+  ],
+  "provenance": {
+    "status": "documented",
+    "source_refs": [
+      "manual"
+    ]
+  },
+  "sources": {
+    "manual": {
+      "title": "C1001 SEN0623 specifications and pinout",
+      "kind": "manual",
+      "url": "https://wiki.dfrobot.com/sen0623/"
+    },
+    "protocol": {
+      "title": "C1001 UART and sleep information",
+      "kind": "manual",
+      "url": "https://wiki.dfrobot.com/sen0623/docs/21572"
+    },
+    "modes": {
+      "title": "C1001 detection modes",
+      "kind": "manual",
+      "url": "https://wiki.dfrobot.com/sen0623/docs/21502"
+    }
+  },
+  "verification": {
+    "status": "not_verified",
+    "records": {},
+    "notes": "Manufacturer documentation only; no bench verification or independent review."
+  },
+  "facts": {
+    "supply_voltage": {
+      "status": "documented",
+      "value": {
+        "dimension": "voltage",
+        "unit": "V",
+        "rating_kind": "operating",
+        "nominal": 5
+      },
+      "source_refs": [
+        "manual"
+      ]
+    },
+    "working_current": {
+      "status": "documented",
+      "value": {
+        "dimension": "current",
+        "unit": "mA",
+        "rating_kind": "operating",
+        "max": 100
+      },
+      "source_refs": [
+        "manual"
+      ]
+    },
+    "radar_frequency": {
+      "status": "documented",
+      "value": {
+        "dimension": "frequency",
+        "unit": "GHz",
+        "rating_kind": "operating",
+        "min": 61,
+        "max": 61.5
+      },
+      "source_refs": [
+        "manual"
+      ]
+    },
+    "transmit_power": {
+      "status": "derived",
+      "value": {
+        "dimension": "power",
+        "unit": "mW",
+        "rating_kind": "unspecified",
+        "value": 3.981072
+      },
+      "source_refs": [
+        "manual"
+      ],
+      "derivation": "10^(dBm/10); source specifies 6 dBm."
+    },
+    "general_detection_range": {
+      "status": "documented",
+      "value": {
+        "dimension": "length",
+        "unit": "m",
+        "rating_kind": "maximum",
+        "max": 11
+      },
+      "source_refs": [
+        "manual"
+      ]
+    },
+    "fall_mode_horizontal_fov": {
+      "status": "documented",
+      "value": {
+        "dimension": "angle",
+        "unit": "deg",
+        "rating_kind": "operating",
+        "value": 100
+      },
+      "source_refs": [
+        "manual"
+      ]
+    },
+    "fall_mode_vertical_fov": {
+      "status": "documented",
+      "value": {
+        "dimension": "angle",
+        "unit": "deg",
+        "rating_kind": "operating",
+        "value": 100
+      },
+      "source_refs": [
+        "manual"
+      ]
+    },
+    "sleep_detection_range": {
+      "status": "documented",
+      "value": {
+        "dimension": "length",
+        "unit": "m",
+        "rating_kind": "operating",
+        "min": 0.4,
+        "max": 2.5,
+        "conditions": "Chest measurement in sleep mode"
+      },
+      "source_refs": [
+        "manual"
+      ]
+    },
+    "vital_sign_range": {
+      "status": "documented",
+      "value": {
+        "dimension": "length",
+        "unit": "m",
+        "rating_kind": "operating",
+        "min": 0.4,
+        "max": 1.5,
+        "conditions": "Chest measurement for respiration and heartbeat"
+      },
+      "source_refs": [
+        "manual"
+      ]
+    },
+    "respiration_frequency_hz": {
+      "status": "derived",
+      "value": {
+        "dimension": "frequency",
+        "unit": "Hz",
+        "rating_kind": "operating",
+        "min": 0.1666666667,
+        "max": 0.4166666667,
+        "conditions": "Vendor respiration measurement range; endpoints rounded."
+      },
+      "source_refs": [
+        "manual"
+      ],
+      "derivation": "10 and 25 breaths/min divided by 60."
+    },
+    "respiration_measurement_range": {
+      "status": "documented",
+      "value": "10–25 breaths/min; vendor measurement range, not a normal reference interval.",
+      "source_refs": [
+        "manual"
+      ]
+    },
+    "heartbeat_frequency_hz": {
+      "status": "derived",
+      "value": {
+        "dimension": "frequency",
+        "unit": "Hz",
+        "rating_kind": "operating",
+        "min": 1,
+        "max": 1.6666666667,
+        "conditions": "Vendor heartbeat measurement range; upper endpoint rounded."
+      },
+      "source_refs": [
+        "manual"
+      ],
+      "derivation": "60 and 100 beats/min divided by 60."
+    },
+    "heartbeat_measurement_range": {
+      "status": "documented",
+      "value": "60–100 beats/min; vendor measurement range, not a normal reference interval.",
+      "source_refs": [
+        "manual"
+      ]
+    },
+    "operating_temperature": {
+      "status": "documented",
+      "value": {
+        "dimension": "temperature",
+        "unit": "degC",
+        "rating_kind": "operating",
+        "min": -20,
+        "max": 60
+      },
+      "source_refs": [
+        "manual"
+      ]
+    },
+    "raw_radar_iq": {
+      "status": "unknown",
+      "notes": "No raw I/Q stream documented by the reviewed sources."
+    },
+    "uart_logic_thresholds": {
+      "status": "unknown",
+      "notes": "UART input/output threshold specifications not established by reviewed documents."
+    },
+    "medical_validation": {
+      "status": "unknown",
+      "notes": "Clinical validation and approval are not established by the reviewed documents."
+    }
+  },
+  "pins": {
+    "VIN": {
+      "maps_to": "VIN",
+      "direction": "power_input",
+      "capabilities": [
+        "power_input"
+      ],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "manual"
+        ]
+      }
+    },
+    "GND": {
+      "maps_to": "GND",
+      "direction": "power_return",
+      "capabilities": [
+        "ground_reference"
+      ],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "manual"
+        ]
+      }
+    },
+    "RX": {
+      "maps_to": "RX",
+      "direction": "input",
+      "capabilities": [
+        "uart_rx"
+      ],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "manual"
+        ]
+      }
+    },
+    "TX": {
+      "maps_to": "TX",
+      "direction": "output",
+      "capabilities": [
+        "uart_tx"
+      ],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "manual"
+        ]
+      }
+    },
+    "IO2": {
+      "maps_to": "IO2",
+      "direction": "output",
+      "capabilities": [
+        "digital_output"
+      ],
+      "facts": {
+        "output_logic_voltage": {
+          "status": "documented",
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "operating",
+            "nominal": 3.3,
+            "conditions": "Fall mode active"
+          },
+          "source_refs": [
+            "manual"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "manual"
+        ]
+      },
+      "notes": "Human presence output in fall mode."
+    },
+    "IO1": {
+      "maps_to": "IO1",
+      "direction": "output",
+      "capabilities": [
+        "digital_output"
+      ],
+      "facts": {
+        "output_logic_voltage": {
+          "status": "documented",
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "operating",
+            "nominal": 3.3,
+            "conditions": "Fall mode active"
+          },
+          "source_refs": [
+            "manual"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "manual"
+        ]
+      },
+      "notes": "Fall-status output in fall mode."
+    }
+  },
+  "connectors": {
+    "HEADER": {
+      "type": "module_header",
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "manual"
+        ]
+      },
+      "positions": 6
+    }
+  },
+  "interfaces": {
+    "uart": {
+      "type": "uart",
+      "signals": {
+        "rx": "RX",
+        "tx": "TX"
+      },
+      "facts": {
+        "baud_rate": {
+          "status": "documented",
+          "value": {
+            "dimension": "data_rate",
+            "unit": "bit/s",
+            "rating_kind": "nominal",
+            "value": 115200
+          },
+          "source_refs": [
+            "protocol"
+          ]
+        },
+        "framing": {
+          "status": "documented",
+          "value": "8N1",
+          "source_refs": [
+            "protocol"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "protocol"
+        ]
+      }
+    },
+    "power": {
+      "type": "power",
+      "signals": {
+        "supply": "VIN",
+        "ground": "GND"
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "manual"
+        ]
+      }
+    },
+    "status": {
+      "type": "gpio",
+      "signals": {
+        "io2": "IO2",
+        "io1": "IO1"
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "manual"
+        ]
+      }
+    }
+  },
+  "module": {
+    "module_type": "mmwave_vital_sign_radar"
+  },
+  "notes": "Pin labels are documented; physical header ordering is not assigned without a verified coordinate reference.",
+  "constraints": {
+    "mode_specific_range": {
+      "kind": "warning",
+      "rule": "Do not equate maximum general presence detection distance with chest respiration or heartbeat measurement distance.",
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "manual"
+        ]
+      }
+    },
+    "clinical_use": {
+      "kind": "warning",
+      "rule": "Experimental sensing only; do not rely on this definition or sensor as a medical or emergency alarm.",
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "manual"
+        ]
+      }
+    }
+  }
+}

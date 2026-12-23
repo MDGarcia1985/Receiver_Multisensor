@@ -1,0 +1,17 @@
+{
+  "controller": "heltec/wifi-lora-32-v3",
+  "sensor": "dfrobot/c1001",
+  "connections": {
+    "sensor_TX": "GPIO4",
+    "sensor_RX": "GPIO5"
+  },
+  "rf": {
+    "frequency_hz": 915000000,
+    "bandwidth_khz": 125,
+    "spreading_factor": 7,
+    "coding_rate_denominator": 5,
+    "tx_power_dbm": 10,
+    "preamble_symbols": 8
+  },
+  "period_ms": 10000
+}

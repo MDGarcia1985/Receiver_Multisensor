@@ -1,3 +1,5 @@
+> Legacy environmental application reference. The C1001 branch uses the separate shared core and adapters described in [C1001_PLAN.md](C1001_PLAN.md).
+
 # API Reference
 
 ## Thread-Safe Sensor Data Access
@@ -110,14 +112,14 @@ void configureMacAddress();
 ```cpp
 bool initializeLoRa();
 void createHub(const char* hubName, const char* sensorNames, const char* types);
-void pushAllData(const char* hubName);
+bool pushAllData(const char* hubName);
 ```
 
 **initializeLoRa():** Initialize LoRa radio with error handling.
 
 **createHub():** Send hub creation packet with sensor definitions.
 
-**pushAllData():** Transmit all sensor data atomically.
+**pushAllData():** Transmit one consistent sensor snapshot; returns true only on successful packet completion.
 
 ### ESP-NOW Functions
 

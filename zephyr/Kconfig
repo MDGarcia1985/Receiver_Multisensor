@@ -1,0 +1,10 @@
+# File: zephyr/Kconfig — explicit RF enable for experimental bench deployment.
+# Contributors: Michael Garcia and Codex; contact: repository issue tracker.
+# SPDX-License-Identifier: GPL-3.0-or-later
+mainmenu "C1001 receiver"
+config RADAR_ENABLE_RF
+    bool "Enable unencrypted experimental LoRa TX"
+    default n
+    help
+      Enable only with antenna, verified board, permitted region, and consent.
+source "Kconfig.zephyr"

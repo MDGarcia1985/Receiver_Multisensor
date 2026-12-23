@@ -1,5 +1,57 @@
 # ESP32 Multi-Sensor Hub v2.0.0
 
+## C1001 / Heltec V3 experimental branch
+
+New firmware targets for DFRobot C1001 and genuine Heltec WiFi LoRa 32 V3
+(verify the reseller hardware before use). The legacy environmental receiver
+remains available as `featheresp32`. The new radar target is experimental,
+not a clinical or life-safety device.
+
+- [Development plan and test gates](docs/C1001_PLAN.md)
+- [YSL hardware profile and proposed bench wiring](hardware/README.md)
+- [Native Zephyr application](zephyr/README.md)
+- [Engineering decisions](DEVNOTES.md) and [verification log](TEST_LOG.md)
+- [Annotation standard](docs/ANNOTATION_STANDARDS.md)
+
+Arduino build (PlatformIO):
+
+```sh
+python tools/generate_hardware.py --check
+pio run -e heltec_c1001
+pio run -e heltec_c1001 -t upload
+pio device monitor -b 115200
+```
+
+Default is UART-only. `heltec_c1001_rf` explicitly enables raw LoRa at the
+project profile's 915 MHz configuration; verify antenna, region, and consent
+first. RF packets are not encrypted or authenticated. Both backend targets
+emit the same comma-delimited record:
+
+```
+C1001/1,sequence,uptime_ms,sleep_mode,presence,heart_bpm,respiration_rpm
+```
+
+Presence is 0 or 1 only when returned by the sensor; -1 is unavailable for
+presence and rates. The rates are filtered only against the vendor's documented
+measurement ranges, not medical thresholds. A new sample is computed every
+cycle without reusing old data. A receiver must independently reject stale
+records when no new packet arrives. No receiving gateway is included yet.
+
+Host validation:
+
+```sh
+python -m unittest discover -s test/host -p 'test_*.py' -v
+cc -std=c11 -Wall -Wextra -Werror -Iinclude src/radar_core.c test/host/radar_test.c -o /tmp/radar_test
+/tmp/radar_test
+```
+
+Firmware builds and physical validation are pending (see TEST_LOG).
+Legacy S3 I2C selection moves to GPIO4/5; classic ESP32 legacy DIO0 changes
+from flash-related GPIO11 to GPIO27. Verify external legacy wiring and board
+selection before use; this generic S3 profile is not the Heltec target.
+
+---
+
 A production-ready, modular sensor data collection and transmission system using FreeRTOS tasks for concurrent operations with professional logging and event-driven architecture.
 
 ## Features
@@ -35,14 +87,14 @@ LoRa Module:
 - MOSI: GPIO 23 (MOSI)
 - CS:   GPIO 12
 - RST:  GPIO 13
-- DIO0: GPIO 11
+- DIO0: GPIO 27
 ```
 
 #### ESP32-S3
 ```
 I2C Sensors:
-- SDA: GPIO 8
-- SCL: GPIO 9
+- SDA: GPIO 4
+- SCL: GPIO 5
 
 LoRa Module:
 - SCK:  GPIO 12
@@ -242,3 +294,9 @@ This project is open source. See LICENSE file for details.
 
 - **v2.0.0** - Production release with event-driven architecture, professional logging, and enhanced thread safety
 - **v1.0** - Initial release with FreeRTOS tasks and thread-safe sensor access
+## Engineering records
+
+- [Development plan](docs/C1001_PLAN.md)
+- [DEVNOTES](DEVNOTES.md)
+- [TEST_LOG](TEST_LOG.md)
+- [Annotation standard](docs/ANNOTATION_STANDARDS.md), [DEVNOTES standard](docs/DEVNOTES_STANDARDS.md), [TEST_LOG standard](docs/TEST_LOG_STANDARDS.md) (from [Captain’s Log](https://github.com/MDGarcia1985/Captains_Log/tree/master/docs)).

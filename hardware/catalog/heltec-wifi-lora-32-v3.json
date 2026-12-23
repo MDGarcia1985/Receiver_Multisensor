@@ -1,0 +1,477 @@
+{
+  "schema_version": "1.0.0",
+  "id": "heltec/wifi-lora-32-v3",
+  "name": "Heltec WiFi LoRa 32 V3",
+  "category": "controllers",
+  "kind": "board",
+  "manufacturer": {
+    "status": "known",
+    "name": "Heltec Automation"
+  },
+  "aliases": [
+    "heltec_wifi_lora_32_v3"
+  ],
+  "provenance": {
+    "status": "documented",
+    "source_refs": [
+      "manual"
+    ]
+  },
+  "sources": {
+    "manual": {
+      "title": "WiFi LoRa 32 V3 hardware overview",
+      "kind": "manual",
+      "url": "https://wiki.heltec.org/docs/devices/open-source-hardware/esp32-series/lora-32/wifi-lora-32-v3/"
+    },
+    "pinout": {
+      "title": "WiFi LoRa 32 V3 GPIO guide",
+      "kind": "pinout",
+      "url": "https://wiki.heltec.org/docs/devices/open-source-hardware/esp32-series/lora-32/wifi-lora-32-v3/Pin-diagram-guidance"
+    },
+    "schematic": {
+      "title": "WiFi LoRa 32 V3.2 schematic",
+      "kind": "schematic",
+      "url": "https://resource.heltec.cn/download/WiFi_LoRa_32_V3/schematic/WiFi_LoRa_32_V3.2_Schematic_Diagram.pdf"
+    }
+  },
+  "verification": {
+    "status": "not_verified",
+    "records": {},
+    "notes": "Manufacturer documentation only; no bench verification or independent review."
+  },
+  "facts": {
+    "radio_model": {
+      "status": "documented",
+      "value": "SX1262",
+      "source_refs": [
+        "manual"
+      ]
+    },
+    "wireless": {
+      "status": "documented",
+      "value": "2.4 GHz Wi-Fi and Bluetooth LE plus sub-GHz LoRa",
+      "source_refs": [
+        "manual"
+      ]
+    },
+    "oled_present": {
+      "status": "documented",
+      "value": true,
+      "source_refs": [
+        "manual"
+      ]
+    },
+    "usb_connector": {
+      "status": "documented",
+      "value": "USB-C",
+      "source_refs": [
+        "manual"
+      ]
+    },
+    "battery_nominal_voltage": {
+      "status": "documented",
+      "value": {
+        "dimension": "voltage",
+        "unit": "V",
+        "rating_kind": "operating",
+        "nominal": 3.7
+      },
+      "source_refs": [
+        "manual"
+      ]
+    },
+    "radio_max_tx_power": {
+      "status": "documented",
+      "value": "21 ± 1 dBm; board-level specification",
+      "source_refs": [
+        "manual"
+      ]
+    },
+    "logic_voltage": {
+      "status": "documented",
+      "value": {
+        "dimension": "voltage",
+        "unit": "V",
+        "rating_kind": "operating",
+        "nominal": 3.3
+      },
+      "source_refs": [
+        "manual"
+      ]
+    }
+  },
+  "pins": {
+    "GPIO9": {
+      "maps_to": "GPIO9",
+      "direction": "bidirectional",
+      "capabilities": [
+        "internal_radio_sck"
+      ],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "schematic"
+        ]
+      },
+      "notes": "Onboard radio signal; not a free host pin."
+    },
+    "GPIO10": {
+      "maps_to": "GPIO10",
+      "direction": "bidirectional",
+      "capabilities": [
+        "internal_radio_mosi"
+      ],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "schematic"
+        ]
+      },
+      "notes": "Onboard radio signal; not a free host pin."
+    },
+    "GPIO11": {
+      "maps_to": "GPIO11",
+      "direction": "bidirectional",
+      "capabilities": [
+        "internal_radio_miso"
+      ],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "schematic"
+        ]
+      },
+      "notes": "Onboard radio signal; not a free host pin."
+    },
+    "GPIO8": {
+      "maps_to": "GPIO8",
+      "direction": "bidirectional",
+      "capabilities": [
+        "internal_radio_cs"
+      ],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "schematic"
+        ]
+      },
+      "notes": "Onboard radio signal; not a free host pin."
+    },
+    "GPIO12": {
+      "maps_to": "GPIO12",
+      "direction": "bidirectional",
+      "capabilities": [
+        "internal_radio_reset"
+      ],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "schematic"
+        ]
+      },
+      "notes": "Onboard radio signal; not a free host pin."
+    },
+    "GPIO13": {
+      "maps_to": "GPIO13",
+      "direction": "bidirectional",
+      "capabilities": [
+        "internal_radio_busy"
+      ],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "schematic"
+        ]
+      },
+      "notes": "Onboard radio signal; not a free host pin."
+    },
+    "GPIO14": {
+      "maps_to": "GPIO14",
+      "direction": "bidirectional",
+      "capabilities": [
+        "internal_radio_dio1"
+      ],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "schematic"
+        ]
+      },
+      "notes": "Onboard radio signal; not a free host pin."
+    },
+    "GPIO1": {
+      "maps_to": "GPIO1",
+      "direction": "bidirectional",
+      "capabilities": [
+        "gpio"
+      ],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "pinout"
+        ]
+      }
+    },
+    "GPIO2": {
+      "maps_to": "GPIO2",
+      "direction": "bidirectional",
+      "capabilities": [
+        "gpio"
+      ],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "pinout"
+        ]
+      }
+    },
+    "GPIO4": {
+      "maps_to": "GPIO4",
+      "direction": "bidirectional",
+      "capabilities": [
+        "gpio"
+      ],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "pinout"
+        ]
+      }
+    },
+    "GPIO5": {
+      "maps_to": "GPIO5",
+      "direction": "bidirectional",
+      "capabilities": [
+        "gpio"
+      ],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "pinout"
+        ]
+      }
+    },
+    "GPIO6": {
+      "maps_to": "GPIO6",
+      "direction": "bidirectional",
+      "capabilities": [
+        "gpio"
+      ],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "pinout"
+        ]
+      }
+    },
+    "GPIO7": {
+      "maps_to": "GPIO7",
+      "direction": "bidirectional",
+      "capabilities": [
+        "gpio"
+      ],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "pinout"
+        ]
+      }
+    },
+    "GPIO17": {
+      "maps_to": "GPIO17",
+      "direction": "bidirectional",
+      "capabilities": [
+        "internal_oled_sda"
+      ],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "schematic"
+        ]
+      }
+    },
+    "GPIO18": {
+      "maps_to": "GPIO18",
+      "direction": "bidirectional",
+      "capabilities": [
+        "internal_oled_scl"
+      ],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "schematic"
+        ]
+      }
+    },
+    "GPIO21": {
+      "maps_to": "GPIO21",
+      "direction": "bidirectional",
+      "capabilities": [
+        "internal_oled_reset"
+      ],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "schematic"
+        ]
+      }
+    },
+    "RF": {
+      "maps_to": "RF",
+      "direction": "bidirectional",
+      "capabilities": [
+        "rf"
+      ],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "manual"
+        ]
+      }
+    }
+  },
+  "connectors": {},
+  "interfaces": {
+    "radio_spi": {
+      "type": "spi",
+      "signals": {
+        "sck": "GPIO9",
+        "mosi": "GPIO10",
+        "miso": "GPIO11",
+        "cs": "GPIO8"
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "schematic"
+        ]
+      }
+    },
+    "radio_control": {
+      "type": "gpio",
+      "signals": {
+        "reset": "GPIO12",
+        "busy": "GPIO13",
+        "dio1": "GPIO14"
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "schematic"
+        ]
+      }
+    },
+    "oled": {
+      "type": "i2c",
+      "signals": {
+        "sda": "GPIO17",
+        "scl": "GPIO18"
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "schematic"
+        ]
+      }
+    },
+    "rf": {
+      "type": "custom",
+      "signals": {
+        "rf": "RF"
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "manual"
+        ]
+      },
+      "description": "Radio-frequency antenna connection"
+    }
+  },
+  "board": {
+    "processors": {
+      "mcu": {
+        "model": "ESP32-S3",
+        "role": "Microcontroller",
+        "facts": {},
+        "provenance": {
+          "status": "documented",
+          "source_refs": [
+            "manual"
+          ]
+        },
+        "architecture": "Xtensa LX7 dual-core"
+      }
+    }
+  },
+  "onboard_components": {
+    "radio": {
+      "model": "SX1262",
+      "role": "LoRa transceiver",
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "manual"
+        ]
+      }
+    }
+  },
+  "constraints": {
+    "antenna": {
+      "kind": "warning",
+      "rule": "Attach the correct frequency-band antenna before RF transmission.",
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "manual"
+        ]
+      }
+    },
+    "radio_pins": {
+      "kind": "warning",
+      "rule": "Onboard radio signals are reserved; do not treat them as unconstrained external GPIO.",
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "pinout"
+        ]
+      }
+    },
+    "reserved": {
+      "kind": "warning",
+      "rule": "GPIO33–38 and 26 are associated with flash/SubSPI; GPIO43/44 with USB serial; GPIO21 with OLED reset.",
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "pinout"
+        ]
+      }
+    }
+  },
+  "notes": "Genuine Heltec V3 board; internal nets cited to V3.2 schematic. Rebranded or clone boards require independent revision and pinout verification. Partial header map; physical positions not assigned."
+}
